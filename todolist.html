@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <form id="myform">
+        <input type="text" id="myinput">
+        <button>add</button>
+    </form>
+    <h2>To do LIST</h2>
+    <ul id="myitem"></ul>
+    <script>
+        var myform=document.getElementById("myform");
+        var myinput=document.getElementById("myinput");
+        var myitem=document.getElementById("myitem");
+        myform.addEventListener("submit",function(event){
+            event.preventDefault()
+            createItem(myinput.value)
+        })
+        function createItem(inputItem) {
+            var items=`<li>${inputItem}
+                <button onclick="deleteElement(this)">Delete</button></li>`
+            myitem.insertAdjacentHTML("beforeend",items)
+            myinput.value=""
+            myinput.focus
+        }
+        function deleteElement(ElementToDelete) {
+            ElementToDelete.parentElement.remove()
+        }
+    </script>
+    </body>
+</html>
